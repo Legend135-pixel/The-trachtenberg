@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="A calm, progressive practice studio for the Trachtenberg system of mental arithmetic.">
+  <title>Trachtenberg Practice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Trachtenberg Practice Studio home">
+        <span class="brand-mark">T<span>+</span></span>
+        <span class="brand-copy"><strong>Trachtenberg</strong><small>Practice studio</small></span>
+      </a>
+      <div class="side-label">YOUR WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-view="practice"><span class="nav-icon">◉</span>Practice <span class="nav-chevron">↗</span></button>
+        <button class="nav-item" data-view="rules"><span class="nav-icon">▤</span>Rule library</button>
+        <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span>My progress</button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="side-label">QUICK PRACTICE</div>
+      <nav class="quick-nav" aria-label="Quick practice topics">
+        <button data-quick="special"><i class="dot dot-green"></i>Multiplication rules</button>
+        <button data-quick="direct"><i class="dot dot-yellow"></i>Rapid multiplication</button>
+        <button data-quick="addition"><i class="dot dot-purple"></i>Addition &amp; checks</button>
+        <button data-quick="division"><i class="dot dot-blue"></i>Division</button>
+        <button data-quick="squares"><i class="dot dot-orange"></i>Squares &amp; roots</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="side-note"><span class="note-star">✳</span><div><strong>Small steps, sharp mind.</strong><p>Accuracy first. Speed will follow.</p></div></div>
+      <div class="profile-row"><div class="avatar">S</div><div class="profile-copy"><strong>My practice</strong><small>Local learner</small></div><span class="profile-menu">···</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="crumb-current">Home</strong></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="icon-button" id="help-button" aria-label="About this app">?</button></div></header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span>YOUR DAILY PRACTICE</div><h1>Make numbers<br>feel <em>natural.</em></h1><p class="welcome-copy">A little practice each day turns clever rules into second nature.</p></div><div class="welcome-illustration" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="big-seven">7</span><span class="float-number n-one">× 11</span><span class="float-number n-two">½</span><span class="float-number n-three">+ 9</span><span class="spark spark-a">✳</span><span class="spark spark-b">✳</span></div></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>DAY STREAK</span><span class="stat-icon coral">↗</span></div><div class="stat-value"><strong id="streak-value">0</strong><span>days</span></div><div class="stat-caption">A fresh start counts.</div></article><article class="stat-card"><div class="stat-top"><span>QUESTIONS SOLVED</span><span class="stat-icon mint">✓</span></div><div class="stat-value"><strong id="solved-value">0</strong></div><div class="stat-caption">Every answer builds fluency.</div></article><article class="stat-card"><div class="stat-top"><span>ACCURACY</span><span class="stat-icon lilac">◎</span></div><div class="stat-value"><strong id="accuracy-value">—</strong><span id="accuracy-suffix"></span></div><div class="stat-caption">Correct on first attempt.</div></article></div>
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span>PICK UP WHERE YOU LIKE</div><h2>Choose a practice path</h2></div><button class="text-button" data-go="rules">Explore all rules <span>→</span></button></div>
+        <div class="path-grid" id="path-grid"></div>
+        <section class="continue-card"><div class="continue-symbol">↗</div><div class="continue-copy"><div class="eyebrow">YOUR NEXT STEP</div><h3>Build a rhythm that works for you.</h3><p>Pick a topic, choose your pace, and let the repetitions do their work.</p></div><button class="button button-dark" data-go="practice">Start a session <span>→</span></button></section>
+        <footer class="app-footer"><span>Made for curious minds.</span><span>Practice studio <b>·</b> Version 1.0</span></footer>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span>FOCUS MODE</div><h1>Practice with <em>purpose.</em></h1><p>Choose a skill and a time goal. Untimed practice is always welcome.</p></div>
+        <div class="practice-layout"><div class="practice-config panel"><div class="panel-heading"><span class="step-badge">01</span><div><h2>Set up your session</h2><p>Make it yours. You can change this any time.</p></div></div>
+          <label class="field-label" for="topic-select">PRACTICE TOPIC</label><select id="topic-select" class="select-control"></select>
+          <label class="field-label" for="level-select">DIFFICULTY LEVEL</label><select id="level-select" class="select-control"><option value="1">Level 1 · Gentle start</option><option value="2">Level 2 · Finding rhythm</option><option value="3">Level 3 · Stretch your focus</option></select>
+          <div class="field-label">SESSION LENGTH</div><div class="duration-options"><button data-duration="60">1 min</button><button class="selected" data-duration="180">3 min</button><button data-duration="300">5 min</button><button data-duration="0">Untimed</button></div>
+          <div class="setting-hint"><span>✳</span><p>Try 3 minutes a day. Repeat a level until your answers feel steady.</p></div>
+          <button class="button button-primary start-session" id="start-session">Begin practice <span>→</span></button>
+        </div>
+        <aside class="session-aside"><div class="aside-card warm"><div class="aside-kicker">A GENTLE REMINDER</div><div class="aside-quote">“First learn the rule. Then let the rule become easy.”</div><div class="aside-line"></div><small>Your pace is the right pace.</small><span class="quote-mark">“</span></div><div class="aside-card"><div class="aside-kicker">IN THIS SESSION</div><div class="session-detail"><span class="detail-icon">◉</span><div><strong id="summary-topic">Special multiplication</strong><small>One question at a time</small></div></div><div class="session-detail"><span class="detail-icon detail-clock">◷</span><div><strong id="summary-time">3 minutes</strong><small>Adjustable whenever you like</small></div></div></div></aside></div>
+        <div class="quiz-wrap hidden" id="quiz-wrap"><div class="quiz-top"><button class="text-button" id="end-session">← Session setup</button><span class="quiz-topic-label" id="quiz-topic-label"></span><div class="quiz-timer" id="quiz-timer">03:00</div></div><div class="timer-track"><div id="timer-fill"></div></div><div class="quiz-card"><div class="quiz-progress"><span id="question-count">QUESTION 1</span><span id="session-score">0 correct</span></div><div class="quiz-question" id="quiz-question"></div><div class="answer-line"><label class="sr-only" for="answer-input">Your answer</label><input id="answer-input" inputmode="numeric" autocomplete="off" placeholder="Type your answer"><button class="button button-primary" id="check-answer">Check <span>↵</span></button></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="quiz-tools"><button id="hint-button" class="text-button">Need a hint?</button><button id="skip-question" class="text-button">Skip question →</button></div><div class="hint-box hidden" id="hint-box"></div></div><div class="quiz-footnote">Take a breath between questions. Accuracy comes first.</div></div>
+        <div class="result-wrap hidden" id="result-wrap"><div class="result-icon">✳</div><div class="eyebrow">SESSION COMPLETE</div><h2>A good few minutes of work.</h2><p id="result-message"></p><div class="result-stats" id="result-stats"></div><div class="result-actions"><button class="button button-primary" id="again-button">Practice again <span>→</span></button><button class="button button-outline" id="review-rules">Review this rule</button></div></div>
+      </section>
+
+      <section class="view" id="view-rules"><div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span>THE REFERENCE SHELF</div><h1>Rules worth <em>knowing.</em></h1><p>Clear, original summaries of the book’s practice rules, organized from first steps to advanced work.</p></div><div class="rule-layout"><aside class="rule-index" id="rule-index"></aside><article class="rule-content" id="rule-content"></article></div></section>
+
+      <section class="view" id="view-progress"><div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span>YOUR LEARNING JOURNEY</div><h1>Progress, at <em>your pace.</em></h1><p>Every attempt is useful information. Use it to choose what to practice next.</p></div><div class="progress-overview" id="progress-overview"></div><div class="panel topic-progress"><div class="panel-heading"><span class="step-badge">↗</span><div><h2>By practice path</h2><p>Skills you have spent time with.</p></div></div><div id="topic-progress-list"></div></div><button class="button button-outline reset-button" id="reset-progress">Reset saved progress</button></section>
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+  </div>
+  <dialog id="about-dialog"><div class="dialog-head"><span class="brand-mark small-mark">T<span>+</span></span><button class="icon-button" id="close-dialog" aria-label="Close">×</button></div><h2>A practice companion for the Trachtenberg system.</h2><p>This independent learning app turns the book’s core arithmetic methods into short, repeatable drills. It is designed to help you learn a rule, try it, and build speed at your own pace.</p><p>All progress stays in this browser. Rules are summarized in original wording, and examples are generated as you practice.</p><button class="button button-primary" id="dialog-ok">Got it</button></dialog>
+</body>
+</html>
